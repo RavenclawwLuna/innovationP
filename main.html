@@ -1,0 +1,744 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f4e9">
+<title>Lumière Vision — A little more independence</title>
+<style>
+:root {
+  --cream: #f7f4e9;
+  --paper: #fffdf5;
+  --lav: #7968b5;
+  --lav-dark: #5e4c9c;
+  --pink: #ee91b5;
+  --pink-light: #f8d6e4;
+  --mint: #9ad7c9;
+  --ink: #39334c;
+  --muted: #756f80;
+  --line: #e8dfd2;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+a { color: inherit; }
+
+.wrap {
+  width: min(1100px, calc(100% - 36px));
+  margin: auto;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 0;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--lav-dark);
+  font-weight: 900;
+}
+
+.mark {
+  width: 28px;
+  height: 28px;
+  background:
+    linear-gradient(var(--pink),var(--pink)) 0 0/8px 8px,
+    linear-gradient(var(--pink),var(--pink)) 10px 0/8px 8px,
+    linear-gradient(var(--pink),var(--pink)) 20px 0/8px 8px,
+    linear-gradient(var(--pink),var(--pink)) 10px 10px/8px 8px,
+    linear-gradient(var(--pink),var(--pink)) 0 20px/8px 8px,
+    linear-gradient(var(--pink),var(--pink)) 20px 20px/8px 8px;
+  background-repeat: no-repeat;
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  font-size: .9rem;
+  color: var(--muted);
+}
+
+nav a { text-decoration: none; }
+nav a:hover { color: var(--lav-dark); }
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: clamp(28px,6vw,70px);
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  align-items: center;
+  gap: 25px;
+  box-shadow: 0 12px 35px #55456b0b;
+}
+
+.eyebrow {
+  color: var(--lav-dark);
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(3rem,7vw,5.8rem);
+  line-height: .94;
+  letter-spacing: -4px;
+  color: var(--lav);
+  margin: 15px 0 18px;
+}
+
+.hero p {
+  font-size: 1.12rem;
+  max-width: 520px;
+  color: var(--muted);
+}
+
+.tagline {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--mint);
+  font-size: .82rem;
+  font-weight: 800;
+  color: #315f58;
+}
+
+.hero-art {
+  min-height: 290px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.orbit {
+  position: absolute;
+  width: 270px;
+  height: 270px;
+  border: 2px dashed #d9cde9;
+  border-radius: 50%;
+}
+
+.device {
+  position: relative;
+  width: 220px;
+  height: 150px;
+  border-radius: 24px;
+  background: #e7def7;
+  border: 3px solid var(--lav);
+  transform: rotate(-7deg);
+  box-shadow: 9px 10px 0 var(--pink-light);
+  display: grid;
+  place-items: center;
+}
+
+.lens {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: #5f548d;
+  border: 8px solid #b6a9d9;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 0 5px #8274b5;
+}
+
+.lens:after {
+  content: "";
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #d6eff0;
+  box-shadow: 8px -8px 0 -4px white;
+}
+
+.device-label {
+  position: absolute;
+  bottom: 13px;
+  font-size: .7rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: var(--lav-dark);
+}
+
+.spark {
+  position: absolute;
+  color: var(--pink);
+  font-size: 2rem;
+}
+
+.s1 { top: 15px; right: 30px; }
+.s2 { bottom: 22px; left: 18px; color: var(--mint); }
+
+.float-chip {
+  position: absolute;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 8px 12px;
+  font-size: .78rem;
+  font-weight: 800;
+  box-shadow: 0 5px 15px #39334c12;
+}
+
+.chip1 { top: 28px; left: 0; transform: rotate(-7deg); }
+.chip2 { right: 0; bottom: 35px; transform: rotate(5deg); }
+
+section { padding: 66px 0; }
+
+.section-head {
+  max-width: 660px;
+  margin-bottom: 28px;
+}
+
+.kicker {
+  color: var(--pink);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: .75rem;
+}
+
+h2 {
+  font-size: clamp(2rem,4vw,3rem);
+  line-height: 1.08;
+  letter-spacing: -1.5px;
+  color: var(--lav-dark);
+  margin: 8px 0 12px;
+}
+
+.section-head p { color: var(--muted); margin: 0; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 23px;
+  box-shadow: 0 8px 24px #55456b08;
+}
+
+.icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--pink-light);
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  margin-bottom: 14px;
+}
+
+.card:nth-child(2) .icon { background: #e5e0f5; }
+.card:nth-child(3) .icon { background: #dff2eb; }
+
+h3 {
+  margin: 0 0 7px;
+  color: var(--lav-dark);
+  font-size: 1.12rem;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .94rem;
+}
+
+.how {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 25px;
+  align-items: start;
+}
+
+.steps { display: grid; gap: 12px; }
+
+.step {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 17px;
+  border-radius: 17px;
+}
+
+.num {
+  flex: 0 0 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--mint);
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  color: #315f58;
+}
+
+.step p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+.demo {
+  background: #eae5f6;
+  border: 1px solid #d9d0eb;
+  border-radius: 24px;
+  padding: 24px;
+  min-height: 100%;
+}
+
+.demo-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  color: var(--lav-dark);
+  font-weight: 900;
+  font-size: .85rem;
+}
+
+.status {
+  background: #d8f0e8;
+  color: #39766a;
+  border-radius: 99px;
+  padding: 5px 10px;
+  font-size: .7rem;
+}
+
+.panel {
+  margin: 22px auto 12px;
+  background: #fffdf9;
+  border: 3px solid #b6a9d9;
+  border-radius: 17px;
+  padding: 17px;
+  max-width: 300px;
+  box-shadow: 5px 6px 0 #d5cbe9;
+}
+
+.panel-title {
+  text-align: center;
+  color: var(--muted);
+  font-size: .7rem;
+  letter-spacing: 1px;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+}
+
+.floor {
+  aspect-ratio: 1;
+  border: 2px solid #d8d1e5;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #f5f2fb;
+  color: var(--lav-dark);
+  font-weight: 900;
+  position: relative;
+}
+
+.floor.target {
+  border: 3px solid #ef79a8;
+  background: #ffe5ef;
+  box-shadow: 0 0 0 5px #ef79a82c;
+}
+
+.floor.target:after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border: 2px solid #ef79a8;
+  border-radius: 16px;
+}
+
+.demo-caption {
+  text-align: center;
+  font-size: .85rem;
+  color: #5f5680;
+  margin: 12px 0 0;
+}
+
+.note {
+  font-size: .76rem;
+  color: #756f80;
+  text-align: center;
+  margin: 10px 0 0;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.panel-card {
+  border-radius: 22px;
+  padding: 26px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.panel-card.challenge { background: #fff8fa; }
+
+.panel-card ul {
+  padding-left: 20px;
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+.panel-card li { margin: 8px 0; }
+
+.label {
+  display: inline-block;
+  font-size: .7rem;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  border-radius: 99px;
+  padding: 5px 10px;
+  background: var(--pink-light);
+  color: #975070;
+}
+
+.footer {
+  margin: 20px auto 35px;
+  background: var(--lav-dark);
+  color: #fff;
+  border-radius: 24px;
+  padding: 30px;
+  text-align: center;
+}
+
+.footer h2 { color: white; margin: 0 0 8px; }
+.footer p { margin: 0; color: #e8e2f5; }
+
+.tiny {
+  font-size: .75rem;
+  opacity: .8;
+  margin-top: 14px !important;
+}
+
+@media(max-width:760px) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 30px;
+  }
+
+  .hero-art { min-height: 245px; }
+  .grid { grid-template-columns: 1fr; }
+  .how { grid-template-columns: 1fr; }
+  .split { grid-template-columns: 1fr; }
+  section { padding: 48px 0; }
+  h1 { letter-spacing: -2px; }
+}
+
+@media(prefers-reduced-motion:no-preference) {
+  .card,.step {
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+
+  .card:hover,.step:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px #55456b12;
+  }
+}
+</style>
+</head>
+
+<body>
+<header class="wrap topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <span>LUMIÈRE VISION</span>
+  </div>
+
+  <nav aria-label="Main navigation">
+    <a href="#about">About</a>
+    <a href="#how">How it works</a>
+    <a href="#journey">Our journey</a>
+    <a href="#future">What's next</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div>
+    <div class="eyebrow">A little help seeing what’s next</div>
+    <h1 id="hero-title">Lumière<br>Vision</h1>
+    <p>
+      An AI-inspired optical assistant concept designed to
+      help people with visual impairments identify objects
+      and find important things around them.
+    </p>
+    <span class="tagline">SEE THE TARGET. FIND YOUR WAY.</span>
+  </div>
+
+  <div class="hero-art">
+    <div class="orbit"></div>
+    <span class="spark s1">✳</span>
+    <span class="spark s2">✦</span>
+    <div class="float-chip chip1">⌁ camera vision</div>
+    <div class="device">
+      <div class="lens"></div>
+      <div class="device-label">LUMIÈRE · VISION</div>
+    </div>
+    <div class="float-chip chip2">✧ visual guide</div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-head">
+    <div class="kicker">01 — The idea</div>
+    <h2>What is Lumière Vision?</h2>
+    <p>
+      Lumière Vision explores how camera-based computer
+      vision could make everyday tasks easier for people
+      with low vision or visual impairments. Our prototype
+      focuses on finding the correct button on an elevator panel.
+    </p>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <h3>The challenge</h3>
+      <p>
+        Small labels and numbers can be difficult to distinguish,
+        especially when lighting, glare, camera focus, or viewing
+        angle make them harder to recognize.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>Our approach</h3>
+      <p>
+        A camera view is analyzed so the computer can identify
+        a requested number or object and work out where it
+        appears in the image.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>The helpful cue</h3>
+      <p>
+        A bright visual marker or glow points out the target
+        on the screen, making the selected button easier to
+        locate in the demonstration.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section id="how">
+  <div class="section-head">
+    <div class="kicker">02 — The prototype</div>
+    <h2>How does it work?</h2>
+    <p>Here’s the basic idea behind the elevator-panel demonstration.</p>
+  </div>
+
+  <div class="how">
+    <div class="steps">
+      <div class="step">
+        <span class="num">1</span>
+        <div>
+          <h3>Give a request</h3>
+          <p>The intended interaction is a voice or text request, such as “Where is floor 3?”</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="num">2</span>
+        <div>
+          <h3>Capture the view</h3>
+          <p>A camera captures an image of the elevator button panel.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="num">3</span>
+        <div>
+          <h3>Recognize the target</h3>
+          <p>Image analysis identifies the requested number or object and its approximate position.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="num">4</span>
+        <div>
+          <h3>Highlight it</h3>
+          <p>The program uses the target's image coordinates to draw a visible marker around the selection.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo">
+      <div class="demo-top">
+        <span>✦ ELEVATOR PANEL DEMO</span>
+        <span class="status">TARGET FOUND</span>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">SELECT YOUR FLOOR</div>
+        <div class="buttons">
+          <div class="floor">1</div>
+          <div class="floor">2</div>
+          <div class="floor">3</div>
+          <div class="floor">4</div>
+          <div class="floor target">5</div>
+          <div class="floor">6</div>
+          <div class="floor">7</div>
+          <div class="floor">8</div>
+          <div class="floor">9</div>
+        </div>
+      </div>
+
+      <p class="demo-caption">
+        Example screen concept: the requested floor is outlined in pink.
+      </p>
+      <p class="note">
+        Illustration only — it represents the visual highlighting
+        idea, not a live camera feed.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="section-head">
+    <div class="kicker">03 — Learning as we build</div>
+    <h2>Our prototype journey</h2>
+    <p>
+      Building the idea meant testing, adjusting, and being
+      realistic about what we could integrate.
+    </p>
+  </div>
+
+  <div class="split">
+    <article class="panel-card challenge">
+      <span class="label">Challenges & adjustments</span>
+      <h3 style="margin-top:13px">What we learned</h3>
+      <ul>
+        <li>
+          <strong>Number recognition:</strong> glare, dim lighting,
+          low contrast, and camera focus affected detection.
+          We improved lighting and used bold, high-contrast numbers.
+        </li>
+        <li>
+          <strong>AI integration:</strong> the planned external
+          Gemini API could not be used because of its age requirements.
+          We adjusted the project to focus on computer-based object
+          detection and highlighting.
+        </li>
+        <li>
+          <strong>Marker accuracy:</strong> camera angle, distance,
+          and display coordinates could shift the marker.
+          A steadier camera position is an important improvement.
+        </li>
+      </ul>
+    </article>
+
+    <article class="panel-card">
+      <span class="label">Why it matters</span>
+      <h3 style="margin-top:13px">A more accessible experience</h3>
+      <p style="color:var(--muted);margin:10px 0 0">
+        The project is an exploration of how visual recognition
+        and clear feedback could support independence in everyday
+        environments. It also shows why accessible technology
+        needs careful testing in different conditions.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section id="future">
+  <div class="section-head">
+    <div class="kicker">04 — Looking ahead</div>
+    <h2>What could come next?</h2>
+    <p>
+      Lumière Vision is a prototype concept, so there is room
+      to grow beyond the current computer-based demonstration.
+    </p>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <div class="icon"></div>
+      <h3>Smart-glasses form</h3>
+      <p>
+        Explore a wearable glasses or headset design with
+        a camera positioned to capture the user's view.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>Physical light cue</h3>
+      <p>
+        Investigate a real light indicator on the glasses
+        as a future hardware upgrade. The current glow is
+        a visual on-screen concept.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>More recognition</h3>
+      <p>
+        Explore suitable AI/API integrations in a future version,
+        along with more objects, labels, and everyday scenarios.
+      </p>
+    </article>
+  </div>
+</section>
+
+<footer class="footer">
+  <h2>Small signals. Bigger possibilities.</h2>
+  <p>
+    Lumière Vision — exploring a more accessible way
+    to find what you’re looking for.
+  </p>
+  <p class="tiny">
+    A student innovation prototype · Demonstration concept,
+    not a finished medical or navigation device
+  </p>
+</footer>
+
+</main>
+</body>
+</html>
